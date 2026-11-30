@@ -1,6 +1,6 @@
 /* In-app User guide + About (Grown-ups area). */
 'use strict';
-const APP_VERSION = '3.4.2';
+const APP_VERSION = '3.5';
 const APP_DATE = 'November 2026';
 const APP_DEVELOPER = 'the Learning Gate team';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Gigi';
@@ -51,7 +51,7 @@ const GUIDE = [
     <li><b>Repeat a week:</b> if a phase check isn't passed, tap <b>↩ Repeat last week</b>. The plan then runs one week behind the calendar. <b>↪ Back one repeat</b> undoes it. Untick "Follow the 12-week plan" to turn it off.</li>
     <li><b>🎯 Phase checks</b> (end of weeks 4, 8 and 12): open Phase 1, 2 or 3 and do the parts in any order. Tablet parts (adding within 10 in under 5 seconds, ending sounds, clapping, missing numbers, shapes, telling time) are checked by the app. For sight words and sentences she reads aloud and you tap ✅ or 🌱. For writing, retelling and explaining you decide. About 8 out of 10 on each part passes.</li>
     <li><b>📝 Paper homework:</b> after checking a worksheet, pick the skill (this week's skills have a ⭐), enter how many were right out of how many, and add a note. The card shows each skill's paper score. Under 70% (🎯) gives that skill a little more practice in the app.</li>
-    <li><b>📷 Homework Drop (since 3.4):</b> instead of typing scores, open <b>Ava's Homework Drop</b> (pinned in the Claude sidebar on your phone), pick the day, and take or choose photos of the worksheet. Claude grades it every evening at about 7:30 pm (or when you say "grade the homework" in the Learning Gate chat) and adds the scores here by itself. The page shows each sheet's scores and a short note on what to practise. A blurry photo comes back as <b>Retake photo</b>. Scores reach the tablet and iPad the next time each opens or syncs.</li>
+    <li><b>📷 Homework photos (since 3.5):</b> on Dad's iPhone dashboard, open the <b>📝 Homework photos</b> card, pick the day, and tap <b>📷 Take or choose photos</b> (front and back together). The family Mac grades it within a few minutes while it's on (with Claude, no extra cost) and adds the scores here by itself. The card shows ⏳ Waiting for the Mac, ✏️ Grading, then ✅ Graded with each skill's score and a short note on what to practise; a blurry photo comes back as 📷 Retake photo. If the Mac is asleep or off, photos wait and are graded when it wakes. Photos are deleted from the Sheet once graded; a copy stays on the Mac in Documents → LearnGate Homework.</li>
     <li>Homework scores and check results also appear on your phone dashboard (<b>📝 Paper homework &amp; plan checks</b>) and in the Sunday email.</li>
     <li>The plan is written for Grade 1, so it pauses if another grade is chosen.</li></ul>`],
   ['🎒 Grades (since 3.1)', `
@@ -116,6 +116,7 @@ const GUIDE = [
     <p>The Learning Gate icon on Dad's iPhone opens straight to her progress: each device's status, trophies, stars, play time, today's feeling, the last 7 days, <b>📖 Reading &amp; sight words</b>, <b>📈 Levels</b> and recent activity.</p>
     <ul><li><b>Personal link:</b> the icon is a private link, so there is no secret to type. Anyone with the link can see progress, so keep it to yourself. If a phone is lost, tap <b>🔗 Make a new link</b> at the bottom (the old one stops working).</li>
     <li><b>Add it to a phone:</b> open the dashboard, tap <b>📲 Get my Home Screen link</b> → Copy, open the <b>Safari</b> app, paste and go, then Share → Add to Home Screen. (Opened from an icon, there is no Share button.)</li>
+    <li><b>📝 Homework photos:</b> snap a worksheet here and the family Mac grades it and adds the scores to her app (see the 12-week plan section).</li>
     <li><b>Remote control</b> asks your <b>remote-control PIN</b> (the dashboard PIN, checked by the Sheet; not her tablet PIN) and remembers it for 3 minutes, forgetting it when the app is closed: +15 or +30 minutes of play, <b>📚 +30 / +60 min to earn</b>, Lock now, quick messages or your own message. ✅ means the device received it. 5 wrong PINs lock commands for a while.</li>
     <li>The tablet checks about once a minute, even during play. The iPad checks while Learning Gate is open.</li></ul>`],
   ['Google Sheet and weekly email', `
