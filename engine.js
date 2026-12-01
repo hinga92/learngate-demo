@@ -655,8 +655,8 @@ function renderParent(firstRun) {
     ${syncCard(st)}
     <div class="card"><h3>Rules</h3>
       <label>Child's name <input id="sName" value="${esc(S.childName)}"></label>
-      <label>Questions to unlock <input id="sQ" type="number" min="3" max="10" value="${S.questionsPerUnlock}"></label>
-      <label>Minutes earned per unlock <input id="sM" type="number" min="5" max="120" value="${S.minutesPerUnlock}"></label>
+      <label>Questions to unlock <small>(3–20)</small> <input id="sQ" type="number" min="3" max="20" value="${S.questionsPerUnlock}"></label>
+      <label>Minutes earned per unlock <small>(5–120)</small> <input id="sM" type="number" min="5" max="120" value="${S.minutesPerUnlock}"></label>
       <label>Daily play limit (minutes, 0 = none) <input id="sD" type="number" min="0" max="600" value="${S.dailyMaxMinutes}"></label>
       <label>Rest time starts <input id="sB1" type="time" value="${S.bedtimeStart}"></label>
       <label>Rest time ends <input id="sB2" type="time" value="${S.bedtimeEnd}"></label>
@@ -696,7 +696,10 @@ function renderParent(firstRun) {
 function saveParent() {
   const np = $('#pinNew').value.trim(); if (np) { if (!PIN_RE.test(np)) { alert('The PIN must be 4 or 6 digits.'); return false; } if (easyPin(np)) { alert('That PIN is too easy to guess. Please pick another.'); return false; } setPin(np); }
   if (!S.pin) { alert('Please set a 4-digit PIN first.'); return false; }
-  S.childName = $('#sName').value.trim() || 'Ava'; S.questionsPerUnlock = Math.max(3, Math.min(10, +$('#sQ').value || 5));
+  S.childName = $('#sName').value.trim() || 'Ava'; const q = Math.round(+$('#sQ').value), mi = Math.round(+$('#sM').value);
+  if (!(q >= 3 && q <= 20)) { alert('Questions to unlock must be between 3 and 20.'); return false; }
+  if (!(mi >= 5 && mi <= 120)) { alert('Minutes earned per unlock must be between 5 and 120.'); return false; }
+  S.questionsPerUnlock = q;
   S.minutesPerUnlock = Math.max(5, Math.min(120, +$('#sM').value || 20)); S.dailyMaxMinutes = Math.max(0, +$('#sD').value || 0);
   saveTreatSettings(); saveSyncSettings();
   S.helpName = $('#hName').value.trim() || 'Dad'; S.helpPhone = $('#hPhone').value.trim(); S.faceTimeId = $('#hFT').value.trim(); S.faceTimeVideo = $('#hFTv').checked; S.helpWhatsApp = $('#hWA').checked; S.alwaysWhatsApp = $('#hWAalways').checked;

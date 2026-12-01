@@ -1,6 +1,6 @@
 /* In-app User guide + About (Grown-ups area). */
 'use strict';
-const APP_VERSION = '3.5';
+const APP_VERSION = '3.5.1';
 const APP_DATE = 'November 2026';
 const APP_DEVELOPER = 'the Learning Gate team';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Gigi';
@@ -25,7 +25,7 @@ const GUIDE = [
     <ol><li>She taps <b>🚀 Let's learn!</b> Each question is read aloud. (Since 3.0, signs and dashes are read as words: "8 + 2 = 10" is read "8 plus 2 equals 10", "kan-ga-roo" as "kan, ga, roo", and the choice she taps is not spoken over the question.) A wrong first try gives a hint; a second miss shows the answer and brings the skill back later.</li>
     <li>The reward screen shows her score and the minutes earned. <b>Let's play!</b> opens the apps you allowed, with a countdown.</li>
     <li>When time runs out, the tablet comes back here and locks again.</li></ol>
-    <ul><li>Defaults: 5 questions earn 20 minutes, up to 90 minutes a day (change in Rules). When the day's play is used up, home says "Want to keep learning? Ask a grown-up" (see "More play time today").</li>
+    <ul><li>Defaults: 5 questions earn 20 minutes, up to 90 minutes a day (change in Rules: 3–20 questions and 5–120 minutes per unlock; since 3.5.1 up to 20 questions, before that the app quietly cut anything over 10 down to 10). When the day's play is used up, home says "Want to keep learning? Ask a grown-up" (see "More play time today").</li>
     <li><b>Rest time</b> (default 8 pm–7 am): learning and play are closed; Help and the bedtime story still work.</li>
     <li><b>🔊☀️</b> lets her change volume (up to your limit) and brightness.</li>
     <li><b>🆘 Help</b> works on every screen, even locked or at rest time. On the iPad it opens <b>FaceTime</b> (video, or audio only; set the FaceTime address in the Help button card).</li>
