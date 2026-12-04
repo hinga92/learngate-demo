@@ -63,12 +63,50 @@
     Bridge.canListen = () => false;
   }
 
+  // ---- Voice: the browser's own voice where it works; meSpeak (open-source eSpeak, mespeak.js) where it never starts ----
+  // Some places (like the Claude app's side panel) have speechSynthesis but no voice output: the speech just stays queued.
+  // The first time something should be spoken after a tap, we watch for it to start; if it doesn't, the demo switches to meSpeak.
+  (() => {
+    const realSpeak = Bridge.speak.bind(Bridge), realStop = Bridge.stopSpeak.bind(Bridge);
+    let mode = window.speechSynthesis ? 'test' : 'me', me = null, audio = null, want = 0;
+    const tapped = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+    const loadMe = () => me || (me = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'mespeak.js';
+      sc.onload = () => window.meSpeak ? res(window.meSpeak) : rej(new Error('meSpeak')); sc.onerror = rej; document.head.appendChild(sc); }));
+    const stopMe = () => { want++; if (audio) { audio.pause(); if (audio.src.startsWith('blob:')) URL.revokeObjectURL(audio.src); audio = null; } };
+    const meSay = t => {
+      stopMe(); const id = want; t = typeof speakable === 'function' ? speakable(t) : String(t || ''); if (!t) return;
+      loadMe().then(m => {
+        if (id !== want) return;
+        const wav = m.speak(t, {rawdata: 'array', speed: 145, pitch: 62, wordgap: 1});
+        if (!wav || id !== want) return;
+        const bytes = new Uint8Array(wav), play = src => { audio = new Audio(src); return audio.play(); };
+        play(URL.createObjectURL(new Blob([bytes], {type: 'audio/wav'}))).catch(() => {   // some hosts block blob: audio; try a data: URL
+          if (id !== want) return; let bin = ''; for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+          play('data:audio/wav;base64,' + btoa(bin)).catch(() => {});
+        });
+      }).catch(() => { mode = 'test'; });   // could not load: go back to the browser voice
+    };
+    if (window.speechSynthesis) {
+      const realQueue = speechSynthesis.speak.bind(speechSynthesis);
+      speechSynthesis.speak = u => {
+        if (mode === 'test' && tapped()) {
+          let started = false; u.addEventListener('start', () => { started = true; if (mode === 'test') mode = 'native'; });
+          setTimeout(() => { if (!started && mode === 'test') { mode = 'me'; speechSynthesis.cancel(); meSay(u.text); } }, 2000);
+        }
+        realQueue(u);
+      };
+    }
+    Bridge.speak = t => { if (!t) return; if (mode === 'me') return meSay(t); return realSpeak(t); };
+    Bridge.stopSpeak = () => { stopMe(); realStop(); };
+    window.__demoVoice = () => mode;   // for testing: 'test', 'native' or 'me'
+  })();
+
   // a first guide topic that explains the demo
   if (typeof GUIDE !== 'undefined') GUIDE.unshift(['🧪 About this demo', `
     <p>This is a <b>demo edition</b> for teachers and reviewers. "Ava" is a made-up child with sample progress. Nothing you do here leaves this browser, and nothing is sent anywhere.</p>
     <ul><li><b>Grown-ups:</b> tap <b>🔑 Grown-ups</b> in the dark badge at the bottom-right (or hold ⚙ at the top-right for about 1 second), PIN <b>1234</b>.</li>
     <li><b>Try:</b> 🚀 Let's learn, 📖 Gigi's Stories, 🌙 Bedtime story (open any time in the demo), 📚 I read a book, 🏆 Challenges, and the Grown-ups cards (📖 sight words, 📈 levels).</li>
-    <li><b>Turn the sound on:</b> Gigi reads the questions and stories aloud.</li>
+    <li><b>Turn the sound on:</b> Gigi reads the questions and stories aloud. Where the browser has no voice of its own (for example inside the Claude app), the demo uses a simpler built-in voice instead; the real app on the tablet and iPad uses the device's natural voice.</li>
     <li><b>Reading aloud:</b> on the website, allow the microphone when asked and Gigi checks each word (works best in Safari or Chrome). Where the microphone isn't available, Ava taps "✅ I read it!" instead.</li>
     <li><b>Not in the demo:</b> locking the tablet and opening apps after play time, phone and study calls, and the parent dashboard. Those need the installed app.</li>
     <li><b>↺ Reset</b> (bottom-right) starts over with the sample progress.</li></ul>`]);

@@ -1,7 +1,7 @@
 /* In-app User guide + About (Grown-ups area). */
 'use strict';
-const APP_VERSION = '3.5.1';
-const APP_DATE = 'November 2026';
+const APP_VERSION = '3.6.1';
+const APP_DATE = 'December 2026';
 const APP_DEVELOPER = 'the Learning Gate team';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Gigi';
 
@@ -51,7 +51,7 @@ const GUIDE = [
     <li><b>Repeat a week:</b> if a phase check isn't passed, tap <b>↩ Repeat last week</b>. The plan then runs one week behind the calendar. <b>↪ Back one repeat</b> undoes it. Untick "Follow the 12-week plan" to turn it off.</li>
     <li><b>🎯 Phase checks</b> (end of weeks 4, 8 and 12): open Phase 1, 2 or 3 and do the parts in any order. Tablet parts (adding within 10 in under 5 seconds, ending sounds, clapping, missing numbers, shapes, telling time) are checked by the app. For sight words and sentences she reads aloud and you tap ✅ or 🌱. For writing, retelling and explaining you decide. About 8 out of 10 on each part passes.</li>
     <li><b>📝 Paper homework:</b> after checking a worksheet, pick the skill (this week's skills have a ⭐), enter how many were right out of how many, and add a note. The card shows each skill's paper score. Under 70% (🎯) gives that skill a little more practice in the app.</li>
-    <li><b>📷 Homework photos (since 3.5):</b> on Dad's iPhone dashboard, open the <b>📝 Homework photos</b> card, pick the day, and tap <b>📷 Take or choose photos</b> (front and back together). The family Mac grades it within a few minutes while it's on (with Claude, no extra cost) and adds the scores here by itself. The card shows ⏳ Waiting for the Mac, ✏️ Grading, then ✅ Graded with each skill's score and a short note on what to practise; a blurry photo comes back as 📷 Retake photo. If the Mac is asleep or off, photos wait and are graded when it wakes. Photos are deleted from the Sheet once graded; a copy stays on the Mac in Documents → LearnGate Homework.</li>
+    <li><b>📷 Homework photos (since 3.5; several pages since 3.5.2):</b> on Dad's iPhone dashboard, open the <b>📝 Homework photos</b> card and pick the day. Tap <b>📷 Add page 1</b> and take a photo (or choose one from Photos, or pick a scanned PDF from Files → Scan Documents); keep tapping <b>Add another page</b> until every page of that homework is in the tray (up to 12; ✕ removes a page). Then tap <b>Send N pages as one homework</b>: the pages go up one at a time, and if the internet drops, tap Send again and it carries on where it stopped. The family Mac grades all the pages together within a few minutes while it's on (with Claude, no extra cost) and adds the scores here by itself. The card shows ⏳ Waiting for the Mac, ✏️ Grading, then ✅ Graded with each skill's score and a short note on what to practise; a blurry page comes back as 📷 Retake photo, naming the page. If the Mac is asleep, or Claude's usage limit is reached, the homework waits and is graded later by itself. Photos are deleted from the Sheet once graded; a copy stays on the Mac in Documents → LearnGate Homework.</li>
     <li>Homework scores and check results also appear on your phone dashboard (<b>📝 Paper homework &amp; plan checks</b>) and in the Sunday email.</li>
     <li>The plan is written for Grade 1, so it pauses if another grade is chosen.</li></ul>`],
   ['🎒 Grades (since 3.1)', `
@@ -68,6 +68,16 @@ const GUIDE = [
     <li><b>Grades 2–3:</b> longer stories and true-fact books. She reads each page out loud into the microphone (Gigi can read it first), with "words to know" before the book and 3–5 questions after it. Grade 3 adds a quick check-in question halfway.</li>
     <li><b>Grades 4–5:</b> chapter-style books with headings, one paragraph a page, read silently or aloud. One <b>fluency page</b> is read into the microphone to measure accuracy and words per minute. Questions include main idea, inference, theme, vocabulary and <b>"Which sentence from the book shows that?"</b> evidence questions, with a <b>🔎 Look back</b> button.</li></ul>
     <p><b>Levels:</b> a book is "just right" when about 80% of the questions are right on the first try and about 95% (Grade 2) or 90% (Grades 3–5) of the words are read correctly. Then the next level opens. After two hard books in a row, an easier book is suggested. She can always choose any book and re-read. Grown-ups → <b>📖 Gigi's Stories: reading level</b> shows the level, the last books, scores and reading speed.</p>`],
+  ['👨‍👩‍👧 Learn together: family lessons (since 3.6)', `
+    <p><b>👨‍👩‍👧 Learn together</b> (home screen) has short lessons to do <b>with</b> Ava, like the family letters that come home from school. Grade 1 has 12: teen numbers, make a ten, doubles, number bonds and fact families, story problems, the equal sign, tens and ones, telling time, shapes, sh/ch/th/wh, magic e, and retelling a story.</p>
+    <ol><li><b>👀 See it:</b> a worked example, read aloud, that shows the idea two ways (ten-frames, number bonds, fact families, clocks…). <b>🔄 New numbers</b> makes a fresh example.</li>
+    <li><b>🤝 Together:</b> a hands-on activity with things from home (beans, bottle tops, an egg tray), ending with a <b>SAY IT</b> sentence she says out loud (🎤 checks it when the microphone is on). Tap <b>👍 We did it together</b>.</li>
+    <li><b>⭐ Try it:</b> 5 practice problems, new numbers every time, checked by the app. They count as practice for her skills but never unlock play time.</li>
+    <li><b>🚗 Talk:</b> conversation starters for the car, the shop or the kitchen.</li></ol>
+    <ul><li><b>📬 For grown-ups</b> (top-right of a lesson) opens the family letter: what she is learning and why, the worked example, words to know, the activity, talk ideas, bonus problems and tips. In a web browser it can be printed.</li>
+    <li>Each part she finishes gives a star; See it + Together + Try it gives a 🏅 lesson medal.</li>
+    <li>Grown-ups → <b>👨‍👩‍👧 Learn together</b>: see each lesson's progress, open any letter, turn the home button off, and pick <b>this week's lesson</b> (for example to match the letter the class teacher's class sent home). Left on Automatic, the app picks the lesson that fits this week's plan skills and the skills she finds hardest.</li>
+    <li>All lessons are original Learning Gate content. They follow the same teaching steps as school family letters, but no text, pictures or problems are copied from them.</li></ul>`],
   ['Sight words and levels', `
     <p><b>Sight words:</b> every sight word she meets is tracked: <i>new → learning → known</i>. A word is <b>known</b> after she reads it <b>by herself</b> on 3 different days, then it comes back for review after 1, 3, 7, 14 and 30 days. Her learning and tricky words come back in the story warm-ups, the word game, the daily sight-word questions and the read-aloud sentences.</p>
     <p><b>Levels:</b> each skill has level 1–3. She moves up after <b>85%</b> or more right on the first try over her last 8–10 answers at that level, and back down below <b>60%</b>, so one lucky or unlucky answer never changes it.</p>
@@ -116,7 +126,7 @@ const GUIDE = [
     <p>The Learning Gate icon on Dad's iPhone opens straight to her progress: each device's status, trophies, stars, play time, today's feeling, the last 7 days, <b>📖 Reading &amp; sight words</b>, <b>📈 Levels</b> and recent activity.</p>
     <ul><li><b>Personal link:</b> the icon is a private link, so there is no secret to type. Anyone with the link can see progress, so keep it to yourself. If a phone is lost, tap <b>🔗 Make a new link</b> at the bottom (the old one stops working).</li>
     <li><b>Add it to a phone:</b> open the dashboard, tap <b>📲 Get my Home Screen link</b> → Copy, open the <b>Safari</b> app, paste and go, then Share → Add to Home Screen. (Opened from an icon, there is no Share button.)</li>
-    <li><b>📝 Homework photos:</b> snap a worksheet here and the family Mac grades it and adds the scores to her app (see the 12-week plan section).</li>
+    <li><b>📝 Homework photos:</b> snap every page of a homework (or a scanned PDF), send them as one, and the family Mac grades it and adds the scores to her app (see the 12-week plan section).</li>
     <li><b>Remote control</b> asks your <b>remote-control PIN</b> (the dashboard PIN, checked by the Sheet; not her tablet PIN) and remembers it for 3 minutes, forgetting it when the app is closed: +15 or +30 minutes of play, <b>📚 +30 / +60 min to earn</b>, Lock now, quick messages or your own message. ✅ means the device received it. 5 wrong PINs lock commands for a while.</li>
     <li>The tablet checks about once a minute, even during play. The iPad checks while Learning Gate is open.</li></ul>`],
   ['Google Sheet and weekly email', `
